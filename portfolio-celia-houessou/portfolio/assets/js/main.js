@@ -257,6 +257,32 @@
         touchX = null;
     });
 
+    /* ---------- 12b. Processus : étapes cliquables (preuves) ---------- */
+    const proofBtns = $$('.timeline__btn');
+    const closeProofs = () => {
+        proofBtns.forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.timeline__step').classList.remove('is-open'); });
+        $$('.proof').forEach((p) => { p.hidden = true; });
+    };
+    proofBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const panel = document.getElementById(btn.getAttribute('aria-controls'));
+            const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+            closeProofs();
+            if (wasOpen || !panel) return;
+            btn.setAttribute('aria-expanded', 'true');
+            btn.closest('.timeline__step').classList.add('is-open');
+            panel.hidden = false;
+            // Sur mobile, le panneau est loin sous les étapes : on le fait défiler en vue
+            const r = panel.getBoundingClientRect();
+            if (r.top > window.innerHeight * 0.6) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    });
+    $$('.proof__close').forEach((b) => b.addEventListener('click', () => {
+        const id = b.closest('.proof').id;
+        closeProofs();
+        $(`.timeline__btn[aria-controls="${id}"]`)?.focus();
+    }));
+
     /* ---------- 13. Copier (couleurs, e-mail) ---------- */
     const toast = $('.toast');
     let toastTimer;

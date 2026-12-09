@@ -56,13 +56,18 @@
                     <div class="identity__grid">
                         <div class="identity__panel identity__panel--logos reveal">
                             <p class="script script--sm">Logo</p>
-                            <div class="identity__logos">
-                                <?php foreach ($b['logos'] as $logo): ?>
-                                    <figure class="zoomable" data-group="<?= e($pr['id']) ?>-logo" data-title="Logo <?= e($pr['title']) ?>">
-                                        <img src="<?= img($logo) ?>"<?= dims($logo) ?> alt="Déclinaison du logo <?= e($pr['title']) ?>" loading="lazy">
-                                    </figure>
-                                <?php endforeach; ?>
-                            </div>
+                            <?php // 'logos' : soit une simple liste, soit des groupes 'libellé' => [images]
+                                $groups = array_is_list($b['logos']) ? ['' => $b['logos']] : $b['logos']; ?>
+                            <?php foreach ($groups as $label => $logos): ?>
+                                <?php if ($label !== ''): ?><p class="identity__label"><?= e($label) ?></p><?php endif; ?>
+                                <div class="identity__logos">
+                                    <?php foreach ($logos as $logo): ?>
+                                        <figure class="zoomable" data-group="<?= e($pr['id']) ?>-logo" data-title="Logo <?= e($pr['title']) ?><?= $label !== '' ? ' — ' . e($label) : '' ?>">
+                                            <img src="<?= img($logo) ?>"<?= dims($logo) ?> alt="Déclinaison du logo <?= e($pr['title']) ?>" loading="lazy">
+                                        </figure>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
                         <div class="identity__panel reveal">
                             <p class="script script--sm">Palette de couleurs</p>
@@ -138,12 +143,6 @@
 
         <?php endforeach; ?>
 
-        <?php $next = $c['projects'][$k + 1] ?? null; ?>
-        <a class="project__next reveal" href="#<?= $next ? e($next['id']) : 'valeurs' ?>">
-            <span>Suivant</span>
-            <strong><?= $next ? e($next['title']) : 'Mes valeurs' ?></strong>
-            <?= icon('arrow') ?>
-        </a>
     </div>
 </article>
 <?php endforeach; ?>

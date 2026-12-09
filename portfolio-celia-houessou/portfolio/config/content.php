@@ -153,13 +153,51 @@ return [
     /*  04 — PROCESSUS CRÉATIF                                       */
     /* ------------------------------------------------------------ */
     'process_intro' => 'Une approche structurée pour des résultats impactants.',
+    'process_hint'  => 'Cliquez sur une étape marquée « Preuve » pour voir un exemple concret tiré de mes projets.',
+    /*
+     * Chaque étape peut avoir une 'proof' (preuve concrète tirée d'un projet).
+     * Une étape SANS 'proof' reste affichée mais n'est pas cliquable.
+     *   project : nom du projet affiché sur la preuve
+     *   year    : année du projet
+     *   anchor  : id du projet plus bas sur la page (bouton « Voir le projet »)
+     *   text    : ce que montre la preuve
+     *   images  : 1 à 3 images (dans assets/img/)
+     *   links   : boutons externes (même format que les projets)
+     *
+     * À compléter quand les documents seront prêts :
+     *   Découverte : brief ou questions posées au client
+     *   Recherche  : moodboard, analyse de la concurrence
+     *   Idéation   : croquis, pistes de logo non retenues
+     */
     'process' => [
         ['title' => 'Découverte', 'text' => 'Comprendre les besoins, le contexte et les objectifs du projet.'],
         ['title' => 'Recherche',  'text' => 'Explorer, analyser les références et identifier les opportunités.'],
         ['title' => 'Idéation',   'text' => 'Imaginer des pistes créatives et définir une direction forte.'],
-        ['title' => 'Design',     'text' => 'Concevoir une identité visuelle ou une interface impactante.'],
-        ['title' => 'Prototype',  'text' => 'Tester les solutions, ajuster les interactions et affiner les détails.'],
-        ['title' => 'Livraison',  'text' => 'Finaliser le projet, préparer les livrables et accompagner sa mise en œuvre.'],
+        ['title' => 'Design',     'text' => 'Concevoir une identité visuelle ou une interface impactante.',
+         'proof' => [
+             'project' => 'ONFEKOA', 'year' => '2025 – 2026', 'anchor' => 'onfekoa',
+             'text'    => 'L’identité visuelle d’ONFEKOA : un logo construit autour du repère de carte, une palette rouge et crème, deux typographies (Super Sunday pour le caractère, Inter pour la lisibilité) et des déclinaisons pour chaque support.',
+             'images'  => ['onfekoa-logo-creme.jpg', 'onfekoa-horizontal-transparent.png', 'onfekoa-typo-supersunday.jpg'],
+         ]],
+        ['title' => 'Prototype',  'text' => 'Tester les solutions, ajuster les interactions et affiner les détails.',
+         'proof' => [
+             'project' => 'Soothe & Care', 'year' => '2025', 'anchor' => 'master',
+             'text'    => 'Les maquettes Figma du site Soothe & Care (accueil, à propos, contact), conçues pour vérifier le parcours et la hiérarchie avant tout développement. Le fichier est consultable en ligne.',
+             'images'  => ['soothe-interface.jpg'],
+             'links'   => [
+                 ['label' => 'Ouvrir le fichier Figma', 'url' => 'https://www.figma.com/design/svVBkYOYmrwXMTfLtolkFz/Soothe---Care?node-id=0-1', 'icon' => 'figma'],
+             ],
+         ]],
+        ['title' => 'Livraison',  'text' => 'Finaliser le projet, préparer les livrables et accompagner sa mise en œuvre.',
+         'proof' => [
+             'project' => 'ONFEKOA', 'year' => '2025 – 2026', 'anchor' => 'onfekoa',
+             'text'    => 'Le travail est en ligne : l’application est publiée sur l’App Store, le site onfekoa.com est actif, et les visuels accompagnent la vie de la marque, comme la célébration des 1000 utilisateurs.',
+             'images'  => ['onfekoa-mobile.jpg', 'onfekoa-visuel-1000.jpg'],
+             'links'   => [
+                 ['label' => 'App Store',    'url' => 'https://apps.apple.com/app/onfekoa/id6757412688', 'icon' => 'phone-app'],
+                 ['label' => 'Voir le site', 'url' => 'https://onfekoa.com', 'icon' => 'external'],
+             ],
+         ]],
     ],
 
     /* ------------------------------------------------------------ */
@@ -210,7 +248,11 @@ return [
                 [
                     'kind'   => 'identity',
                     'title'  => 'Identité visuelle',
-                    'logos'  => ['onfekoa-logo-creme.jpg', 'onfekoa-logo-noir.jpg', 'onfekoa-horizontal-transparent.png', 'onfekoa-icone-creme.jpg', 'onfekoa-icone-noir.jpg', 'onfekoa-horizontal-creme.jpg'],
+                    // Logos rangés par groupe : 'libellé' => [images]
+                    'logos'  => [
+                        'Sur fond crème' => ['onfekoa-logo-creme.jpg', 'onfekoa-icone-creme.jpg', 'onfekoa-horizontal-creme.jpg'],
+                        'PNG sans fond'  => ['onfekoa-logo-transparent.png', 'onfekoa-icone-transparent.png', 'onfekoa-horizontal-transparent.png'],
+                    ],
                     'colors' => ['#e73119', '#f7eedc', '#ffffff', '#000000'],
                     'fonts'  => ['onfekoa-typo-supersunday.jpg', 'onfekoa-typo-inter.jpg'],
                 ],
