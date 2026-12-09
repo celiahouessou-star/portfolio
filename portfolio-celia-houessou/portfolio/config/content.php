@@ -51,9 +51,9 @@ return [
     /* ------------------------------------------------------------ */
     'nav' => [
         'apropos'    => 'À propos',
-        'vision'     => 'Vision',
+        'vision'     => 'Vision & Mission',
         'competences'=> 'Compétences',
-        'processus'  => 'Processus',
+        'processus'  => 'Processus créatif',
         'projets'    => 'Projets',
         'valeurs'    => 'Valeurs',
         'contact'    => 'Contact',
@@ -175,6 +175,7 @@ return [
     /*
      * Chaque projet = un "chapitre".
      *   type       : libellé affiché (Freelance, Académique…)
+     *   year       : année(s) du projet, affichée(s) à côté du type
      *   theme      : 'light' ou 'dark' (fond de la section)
      *   meta       : infos clés (Client, Mission, École…)
      *   cover      : grande image d'ouverture
@@ -190,6 +191,7 @@ return [
             'id'      => 'onfekoa',
             'type'    => 'Projet design freelance',
             'title'   => 'ONFEKOA',
+            'year'    => '2025 – 2026',
             'theme'   => 'light',
             'meta'    => [
                 'Client'  => 'ONFEKOA — plateforme de réservation d’activités de loisirs, de détente et de découverte au Bénin',
@@ -208,7 +210,7 @@ return [
                 [
                     'kind'   => 'identity',
                     'title'  => 'Identité visuelle',
-                    'logos'  => ['onfekoa-logo-creme.jpg', 'onfekoa-logo-noir.jpg', 'onfekoa-logo-blanc.jpg', 'onfekoa-icone-creme.jpg', 'onfekoa-icone-noir.jpg', 'onfekoa-horizontal-creme.jpg'],
+                    'logos'  => ['onfekoa-logo-creme.jpg', 'onfekoa-logo-noir.jpg', 'onfekoa-horizontal-transparent.png', 'onfekoa-icone-creme.jpg', 'onfekoa-icone-noir.jpg', 'onfekoa-horizontal-creme.jpg'],
                     'colors' => ['#e73119', '#f7eedc', '#ffffff', '#000000'],
                     'fonts'  => ['onfekoa-typo-supersunday.jpg', 'onfekoa-typo-inter.jpg'],
                 ],
@@ -226,17 +228,18 @@ return [
             ],
         ],
 
-        /* ---------- IMA — GRAPHISME ---------- */
+        /* ---------- IMA — BRANDING & GRAPHISME PRINT ---------- */
         [
             'id'      => 'ima',
             'type'    => 'Projet académique',
-            'title'   => 'Graphisme',
+            'title'   => 'Branding & Graphisme Print',
+            'year'    => '2024',
             'theme'   => 'light',
             'meta'    => [
                 'École' => 'Institut de Multimédia Appliquée (IMA)',
                 'Lieu'  => 'Cotonou, Bénin',
             ],
-            'intro'   => 'Durant ma formation en design graphique, j’ai appris à réaliser des visuels déclinés sur divers supports médiatiques ainsi que des cartes de visite. Les visuels sont classés par catégorie. À la fin de cette formation, il m’a été demandé de réaliser le branding d’un restaurant mettant à l’honneur la gastronomie béninoise.',
+            'intro'   => 'Durant ma formation en design graphique, j’ai appris à réaliser des visuels déclinés sur divers supports médiatiques ainsi que des cartes de visite. Les visuels sont classés par catégorie. À la fin de cette formation, il m’a été demandé de réaliser le branding d’un restaurant fictif mettant à l’honneur la gastronomie béninoise.',
             'cover'   => ['ima-joyeux-noel.jpg'],
             'blocks'  => [
                 [
@@ -264,7 +267,7 @@ return [
                 [
                     'kind'  => 'showcase',
                     'title' => 'Mon projet de fin de formation',
-                    'text'  => 'Branding du restaurant « Tochenou », qui met à l’honneur la gastronomie béninoise : création du logo, de l’enseigne, de visuels pour les réseaux sociaux (annonce, ouverture, promotions), d’un kakémono événementiel ainsi que la personnalisation des tabliers et des toques des cuisiniers.',
+                    'text'  => 'Branding de « Tochenou », un restaurant fictif imaginé dans un cadre académique, qui met à l’honneur la gastronomie béninoise : création du logo, de l’enseigne, de visuels pour les réseaux sociaux (annonce, ouverture, promotions), d’un kakémono événementiel ainsi que la personnalisation des tabliers et des toques des cuisiniers.',
                     'items' => ['tochenou-branding.jpg', 'tochenou-reseaux.jpg'],
                 ],
             ],
@@ -275,6 +278,7 @@ return [
             'id'      => 'master',
             'type'    => 'Projets académiques Master 1',
             'title'   => 'Web & interfaces',
+            'year'    => '2025',
             'theme'   => 'light',
             'meta'    => [
                 'Université' => 'Université Marie et Louis Pasteur',
@@ -312,6 +316,7 @@ return [
             'id'      => 'mouvprint',
             'type'    => 'Projet Rhizome Master 1',
             'title'   => 'MOUV’PRINT',
+            'year'    => '2025',
             'theme'   => 'dark',
             'meta'    => [
                 'Cadre' => 'Projet universitaire — mobilité intelligente',

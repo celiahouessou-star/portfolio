@@ -162,7 +162,7 @@ body::before {
 .nav ul { display: flex; gap: 6px; }
 .nav a {
     position: relative; display: flex; align-items: baseline; gap: 5px; padding: 8px 12px; border-radius: 100px;
-    font-size: 14px; transition: background .3s, color .3s;
+    font-size: 14px; white-space: nowrap; transition: background .3s, color .3s;
 }
 .nav a span { font-size: 10px; color: var(--sand); }
 .nav a:hover { background: rgba(168, 128, 94, .15); }
@@ -416,6 +416,9 @@ body::before {
 .identity__logos figure { border-radius: 12px; overflow: hidden; aspect-ratio: 1; }
 .identity__logos img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .identity__logos figure:hover img { transform: scale(1.08); }
+/* Logo PNG transparent : damier discret pour montrer la transparence */
+.identity__logos figure:has(img[src$=".png"]) { background: repeating-conic-gradient(#ece3d4 0 25%, #fffdf9 0 50%) 0 0 / 16px 16px; }
+.identity__logos img[src$=".png"] { object-fit: contain; }
 .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
 .swatch { text-align: left; }
 .swatch__chip { display: block; aspect-ratio: 1 / 1.2; border-radius: 12px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); transition: transform .5s var(--ease); }

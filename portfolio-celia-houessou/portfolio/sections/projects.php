@@ -11,7 +11,7 @@
             <p class="note reveal"><?= e($pi['note']) ?></p>
             <ul class="project-index reveal">
                 <?php foreach ($c['projects'] as $k => $pr): ?>
-                    <li><a href="#<?= e($pr['id']) ?>"><span><?= $k + 1 ?></span><?= e($pr['title']) ?><em><?= e($pr['type']) ?></em></a></li>
+                    <li><a href="#<?= e($pr['id']) ?>"><span><?= $k + 1 ?></span><?= e($pr['title']) ?><em><?= e($pr['type']) ?><?= !empty($pr['year']) ? ' · ' . e($pr['year']) : '' ?></em></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>
@@ -25,7 +25,7 @@
         <!-- En-tête du projet -->
         <header class="project__head">
             <div class="project__titles">
-                <p class="project__type reveal"><?= e($pr['type']) ?></p>
+                <p class="project__type reveal"><?= e($pr['type']) ?><?php if (!empty($pr['year'])): ?> <span class="project__year"><?= e($pr['year']) ?></span><?php endif; ?></p>
                 <h2 class="project__title reveal"><?= e($pr['title']) ?></h2>
             </div>
             <dl class="project__meta reveal">
