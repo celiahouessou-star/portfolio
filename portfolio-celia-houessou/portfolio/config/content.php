@@ -379,6 +379,32 @@ return [
                 ],
             ],
         ],
+
+        /* ---------- LA MAISON DES SAISONS — 3D & RÉALITÉ AUGMENTÉE ---------- */
+        [
+            'id'      => 'maison-saisons',
+            'type'    => 'Projet académique Master 2',
+            'title'   => 'Animation 3D & Réalité augmentée',
+            'year'    => '2026',
+            'theme'   => 'light',
+            'meta'    => [
+                'Projet'     => 'La Maison des saisons — une année en quatre gestes',
+                'Cadre'      => 'Master 2 PSM, parcours CCAM — Université Marie et Louis Pasteur',
+                'En binôme'  => 'avec Jovany Feltre',
+            ],
+            'intro'   => 'La Maison des saisons raconte le passage d’une année par un geste simple : on tourne un cube de 6 cm devant la caméra, et chaque face fait apparaître la même maison au printemps, en été, en automne ou en hiver, avec son animation et son ambiance sonore. En prononçant le nom de la saison, on lance sa musique.',
+            'cover'   => ['maison-saisons-couverture.jpg'],
+            'blocks'  => [
+                [
+                    'kind'   => 'video',
+                    'title'  => 'La démo',
+                    'text'   => 'D’abord les quatre saisons au geste, avec leurs ambiances (pétales et oiseaux, papillons et soleil, feuilles et vent, neige et fenêtre qui s’éclaire), puis les mêmes saisons à la voix : dire « hiver », « été », « printemps » ou « automne » lance la musique.',
+                    'src'    => 'maison-saisons-demo.mp4',
+                    'poster' => 'maison-saisons-demo-poster.jpg',
+                    'tags'   => ['Blender', 'Unity 6.3', 'Vuforia Engine', 'Reconnaissance vocale Windows'],
+                ],
+            ],
+        ],
     ],
 
     /* ------------------------------------------------------------ */

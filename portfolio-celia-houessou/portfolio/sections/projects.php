@@ -139,6 +139,26 @@
                         <?php endforeach; ?>
                     </div>
                 </section>
+
+            <?php elseif ($b['kind'] === 'video'): ?>
+                <section class="block video-block">
+                    <div class="video-block__head">
+                        <h3 class="block__title reveal"><?= e($b['title']) ?></h3>
+                        <?php if (!empty($b['text'])): ?><p class="reveal"><?= e($b['text']) ?></p><?php endif; ?>
+                        <?php if (!empty($b['tags'])): ?>
+                            <ul class="video-block__tags reveal">
+                                <?php foreach ($b['tags'] as $tag): ?><li><?= e($tag) ?></li><?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                    </div>
+                    <div class="video-block__player reveal">
+                        <video controls playsinline preload="none" width="1280" height="720"
+                               poster="<?= img($b['poster']) ?>">
+                            <source src="assets/video/<?= rawurlencode($b['src']) ?>" type="video/mp4">
+                            Votre navigateur ne lit pas les vidéos : <a href="assets/video/<?= rawurlencode($b['src']) ?>">télécharger la démo</a>.
+                        </video>
+                    </div>
+                </section>
             <?php endif; ?>
 
         <?php endforeach; ?>

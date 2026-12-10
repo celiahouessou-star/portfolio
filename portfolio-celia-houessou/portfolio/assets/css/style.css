@@ -499,6 +499,14 @@ body::before {
 .card figcaption strong { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.25; }
 
 /* Showcase (sites, interfaces) */
+/* Bloc vidéo (démo d'un projet) */
+.video-block__head { margin-bottom: 32px; }
+.video-block__head p { max-width: 70ch; color: var(--ink-soft); }
+.video-block__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; }
+.video-block__tags li { font-size: 13px; letter-spacing: .04em; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(168, 128, 94, .45); color: var(--ink-soft); }
+.video-block__player { border-radius: var(--radius-lg); overflow: hidden; background: #1f2a3a; box-shadow: 0 30px 60px -40px rgba(45, 35, 28, .5); }
+.video-block__player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #1f2a3a; }
+
 .showcase__head { margin-bottom: 32px; }
 .showcase__head p { max-width: 70ch; color: var(--ink-soft); }
 .showcase__items { display: grid; gap: 24px; }
