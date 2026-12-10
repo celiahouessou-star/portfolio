@@ -163,6 +163,7 @@ return [
      *   text    : ce que montre la preuve
      *   images  : 1 à 3 images (dans assets/img/)
      *   links   : boutons externes (même format que les projets)
+     *   Une étape peut avoir plusieurs preuves : 'proofs' => [ [preuve 1], [preuve 2] ]
      *
      * À compléter quand les documents seront prêts :
      *   Découverte : brief ou questions posées au client
@@ -174,28 +175,58 @@ return [
         ['title' => 'Recherche',  'text' => 'Explorer, analyser les références et identifier les opportunités.'],
         ['title' => 'Idéation',   'text' => 'Imaginer des pistes créatives et définir une direction forte.'],
         ['title' => 'Design',     'text' => 'Concevoir une identité visuelle ou une interface impactante.',
-         'proof' => [
-             'project' => 'ONFEKOA', 'year' => '2025 – 2026', 'anchor' => 'onfekoa',
-             'text'    => 'L’identité visuelle d’ONFEKOA : un logo construit autour du repère de carte, une palette rouge et crème, deux typographies (Super Sunday pour le caractère, Inter pour la lisibilité) et des déclinaisons pour chaque support.',
-             'images'  => ['onfekoa-logo-creme.jpg', 'onfekoa-horizontal-transparent.png', 'onfekoa-typo-supersunday.jpg'],
+         'proofs' => [
+             [
+                 'project' => 'ONFEKOA', 'year' => '2025 – 2026', 'anchor' => 'onfekoa',
+                 'text'    => 'L’identité visuelle d’ONFEKOA : un logo construit autour du repère de carte, une palette rouge et crème, deux typographies (Super Sunday pour le caractère, Inter pour la lisibilité) et des déclinaisons pour chaque support.',
+                 'images'  => ['onfekoa-logo-creme.jpg', 'onfekoa-horizontal-transparent.png', 'onfekoa-typo-supersunday.jpg'],
+             ],
+             [
+                 'project' => 'Soothe & Care', 'year' => '2025', 'anchor' => 'master',
+                 'text'    => 'Le logo et l’interface du site Soothe & Care : des tons doux, des formes arrondies et une mise en page aérée pour transmettre la sérénité et l’équilibre.',
+                 'images'  => ['soothe-logo.jpg', 'soothe-interface.jpg'],
+             ],
+             [
+                 'project' => 'Beauty Adress', 'year' => '2025', 'anchor' => 'master',
+                 'text'    => 'Le design des pages du site e-commerce Beauty Adress : catalogue, fiches produits et parcours d’achat pensés pour une expérience fluide.',
+                 'images'  => ['ecommerce-pages-1.jpg', 'ecommerce-pages-2.jpg'],
+             ],
          ]],
         ['title' => 'Prototype',  'text' => 'Tester les solutions, ajuster les interactions et affiner les détails.',
-         'proof' => [
-             'project' => 'Soothe & Care', 'year' => '2025', 'anchor' => 'master',
-             'text'    => 'Les maquettes Figma du site Soothe & Care (accueil, à propos, contact), conçues pour vérifier le parcours et la hiérarchie avant tout développement. Le fichier est consultable en ligne.',
-             'images'  => ['soothe-interface.jpg'],
-             'links'   => [
-                 ['label' => 'Ouvrir le fichier Figma', 'url' => 'https://www.figma.com/design/svVBkYOYmrwXMTfLtolkFz/Soothe---Care?node-id=0-1', 'icon' => 'figma'],
+         'proofs' => [
+             [
+                 'project' => 'Beauty Adress', 'year' => '2025', 'anchor' => 'master',
+                 'text'    => 'Le site Beauty Adress développé et testé page par page, jusqu’au tableau de bord d’administration qui gère produits, commandes et rendez-vous.',
+                 'images'  => ['ecommerce-laptop.jpg', 'ecommerce-dashboard.jpg'],
+             ],
+             [
+                 'project' => 'Soothe & Care', 'year' => '2025', 'anchor' => 'master',
+                 'text'    => 'Les maquettes Figma du site Soothe & Care (accueil, à propos, contact), conçues pour vérifier le parcours et la hiérarchie avant tout développement. Le fichier est consultable en ligne.',
+                 'images'  => ['soothe-interface.jpg'],
+                 'links'   => [
+                     ['label' => 'Ouvrir le fichier Figma', 'url' => 'https://www.figma.com/design/svVBkYOYmrwXMTfLtolkFz/Soothe---Care?node-id=0-1', 'icon' => 'figma'],
+                 ],
              ],
          ]],
         ['title' => 'Livraison',  'text' => 'Finaliser le projet, préparer les livrables et accompagner sa mise en œuvre.',
-         'proof' => [
-             'project' => 'ONFEKOA', 'year' => '2025 – 2026', 'anchor' => 'onfekoa',
-             'text'    => 'Le travail est en ligne : l’application est publiée sur l’App Store, le site onfekoa.com est actif, et les visuels accompagnent la vie de la marque, comme la célébration des 1000 utilisateurs.',
-             'images'  => ['onfekoa-mobile.jpg', 'onfekoa-visuel-1000.jpg'],
-             'links'   => [
-                 ['label' => 'App Store',    'url' => 'https://apps.apple.com/app/onfekoa/id6757412688', 'icon' => 'phone-app'],
-                 ['label' => 'Voir le site', 'url' => 'https://onfekoa.com', 'icon' => 'external'],
+         'proofs' => [
+             [
+                 'project' => 'Beauty Adress', 'year' => '2025', 'anchor' => 'master',
+                 'text'    => 'Le site est en ligne et fonctionnel, et son code est publié sur GitHub.',
+                 'images'  => ['ecommerce-laptop.jpg'],
+                 'links'   => [
+                     ['label' => 'Voir le site', 'url' => 'https://beautyadress.infinityfreeapp.com', 'icon' => 'external'],
+                     ['label' => 'Voir le code', 'url' => 'https://github.com/celiahouessou-star/beauty-adress', 'icon' => 'github'],
+                 ],
+             ],
+             [
+                 'project' => 'ONFEKOA', 'year' => '2025 – 2026', 'anchor' => 'onfekoa',
+                 'text'    => 'Le travail est en ligne : l’application est publiée sur l’App Store, le site onfekoa.com est actif, et les visuels accompagnent la vie de la marque, comme la célébration des 1000 utilisateurs.',
+                 'images'  => ['onfekoa-mobile.jpg', 'onfekoa-visuel-1000.jpg'],
+                 'links'   => [
+                     ['label' => 'App Store',    'url' => 'https://apps.apple.com/app/onfekoa/id6757412688', 'icon' => 'phone-app'],
+                     ['label' => 'Voir le site', 'url' => 'https://onfekoa.com', 'icon' => 'external'],
+                 ],
              ],
          ]],
     ],
@@ -350,31 +381,15 @@ return [
                         ['label' => 'Voir le code', 'url' => 'https://github.com/celiahouessou-star/beauty-adress', 'icon' => 'github'],
                     ],
                 ],
-            ],
-        ],
-
-        /* ---------- MOUV'PRINT ---------- */
-        [
-            'id'      => 'mouvprint',
-            'type'    => 'Projet Rhizome Master 1',
-            'title'   => 'MOUV’PRINT',
-            'year'    => '2025',
-            'theme'   => 'dark',
-            'meta'    => [
-                'Cadre' => 'Projet universitaire — mobilité intelligente',
-                'Rôle'  => 'Identité visuelle, logo, direction artistique, UI/UX',
-            ],
-            'links'   => [
-                ['label' => 'Voir le site', 'url' => 'https://celiahouessou-star.github.io/site-mouvprint/', 'icon' => 'external'],
-                ['label' => 'Voir le code', 'url' => 'https://github.com/celiahouessou-star/site-mouvprint', 'icon' => 'github'],
-            ],
-            'intro'   => 'MOUV’PRINT permet aux utilisateurs d’explorer la ville au passé, au présent et au futur grâce à des lunettes connectées, à travers la réalité augmentée et une expérience immersive. J’ai conçu l’identité visuelle complète, dont le logo, ainsi que le design de l’interface web : direction artistique, choix des couleurs, hiérarchie visuelle, expérience utilisateur et univers graphique, afin de traduire l’innovation, l’immersion et la projection dans le temps.',
-            'cover'   => ['mouvprint-ecran.jpg'],
-            'blocks'  => [
                 [
                     'kind'  => 'showcase',
-                    'title' => 'Interface web',
-                    'items' => ['mouvprint-hero.jpg', 'mouvprint-intro.jpg', 'mouvprint-epoques.jpg', 'mouvprint-fonctionnement.jpg', 'mouvprint-experience.jpg', 'mouvprint-univers.jpg', 'mouvprint-pourquoi.jpg', 'mouvprint-cta.jpg'],
+                    'title' => 'Projet Rhizome — MOUV’PRINT',
+                    'text'  => 'MOUV’PRINT permet aux utilisateurs d’explorer la ville au passé, au présent et au futur grâce à des lunettes connectées, à travers la réalité augmentée et une expérience immersive. J’ai conçu l’identité visuelle complète, dont le logo, ainsi que le design de l’interface web : direction artistique, choix des couleurs, hiérarchie visuelle, expérience utilisateur et univers graphique, afin de traduire l’innovation, l’immersion et la projection dans le temps.',
+                    'items' => ['mouvprint-ecran.jpg', 'mouvprint-hero.jpg', 'mouvprint-intro.jpg', 'mouvprint-epoques.jpg', 'mouvprint-fonctionnement.jpg', 'mouvprint-experience.jpg', 'mouvprint-univers.jpg', 'mouvprint-pourquoi.jpg', 'mouvprint-cta.jpg'],
+                    'links' => [
+                        ['label' => 'Voir le site', 'url' => 'https://celiahouessou-star.github.io/site-mouvprint/', 'icon' => 'external'],
+                        ['label' => 'Voir le code', 'url' => 'https://github.com/celiahouessou-star/site-mouvprint', 'icon' => 'github'],
+                    ],
                     'layout'=> 'masonry',
                 ],
             ],
@@ -392,18 +407,14 @@ return [
                 'Cadre'      => 'Master 2 PSM, parcours CCAM — Université Marie et Louis Pasteur',
                 'En binôme'  => 'avec Jovany Feltre',
             ],
-            'intro'   => 'La Maison des saisons raconte le passage d’une année par un geste simple : on tourne un cube de 6 cm devant la caméra, et chaque face fait apparaître la même maison au printemps, en été, en automne ou en hiver, avec son animation et son ambiance sonore. En prononçant le nom de la saison, on lance sa musique.',
-            'cover'   => ['maison-saisons-couverture.jpg'],
-            'blocks'  => [
-                [
-                    'kind'   => 'video',
-                    'title'  => 'La démo',
-                    'text'   => 'D’abord les quatre saisons au geste, avec leurs ambiances (pétales et oiseaux, papillons et soleil, feuilles et vent, neige et fenêtre qui s’éclaire), puis les mêmes saisons à la voix : dire « hiver », « été », « printemps » ou « automne » lance la musique.',
-                    'src'    => 'maison-saisons-demo.mp4',
-                    'poster' => 'maison-saisons-demo-poster.jpg',
-                    'tags'   => ['Blender', 'Unity 6.3', 'Vuforia Engine', 'Reconnaissance vocale Windows'],
-                ],
+            // 'video' => true : la vidéo s'ouvre par-dessus la page (comme les images agrandies)
+            'links'   => [
+                ['label' => 'Voir la démo', 'url' => 'assets/video/maison-saisons-demo.mp4', 'icon' => 'play', 'video' => true,
+                 'title' => 'La Maison des saisons — démo', 'poster' => 'maison-saisons-demo-poster.jpg'],
             ],
+            'intro'   => 'La Maison des saisons raconte le passage d’une année par un geste simple : on tourne un cube de 6 cm devant la caméra, et chaque face fait apparaître la même maison au printemps, en été, en automne ou en hiver, avec son animation et son ambiance sonore. En prononçant le nom de la saison, on lance sa musique. Le projet a été réalisé avec Blender (modélisation), Unity 6.3 (scène, animations et sons), Vuforia Engine (reconnaissance du cube) et la reconnaissance vocale de Windows.',
+            'cover'   => ['maison-saisons-couverture.jpg'],
+            'blocks'  => [],
         ],
     ],
 

@@ -30,6 +30,15 @@
     <span class="lightbox__count"></span>
 </div>
 
+<!-- Visionneuse vidéo (boutons « Voir la démo ») -->
+<div class="videobox" role="dialog" aria-modal="true" aria-label="Lecteur vidéo" hidden>
+    <button class="videobox__close" aria-label="Fermer">×</button>
+    <figure class="videobox__figure">
+        <video class="videobox__video" controls playsinline preload="none"></video>
+        <figcaption class="videobox__title"></figcaption>
+    </figure>
+</div>
+
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script src="<?= asset('assets/js/main.js') ?>"></script>

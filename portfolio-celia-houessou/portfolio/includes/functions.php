@@ -59,7 +59,11 @@ function project_links(array $links): string
     if (!$links) return '';
     $html = '<ul class="links reveal">';
     foreach ($links as $l) {
-        $html .= '<li><a class="link-btn" href="' . e($l['url']) . '" target="_blank" rel="noopener">'
+        // 'video' => true : la vidéo s'ouvre par-dessus la page (visionneuse vidéo), pas dans un nouvel onglet
+        $attrs = !empty($l['video'])
+            ? ' data-video data-title="' . e($l['title'] ?? $l['label']) . '"' . (!empty($l['poster']) ? ' data-poster="' . img($l['poster']) . '"' : '')
+            : ' target="_blank" rel="noopener"';
+        $html .= '<li><a class="link-btn" href="' . e($l['url']) . '"' . $attrs . '>'
               . icon($l['icon'] ?? 'external') . '<span>' . e($l['label']) . '</span></a></li>';
     }
     return $html . '</ul>';
@@ -88,6 +92,7 @@ function icon(string $name): string
         'ai'      => '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
         'system'  => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="3.5"/><rect x="3" y="14" width="7" height="7" rx="3.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
         'access'  => '<circle cx="12" cy="4.5" r="1.8"/><path d="M4 8.5l8 1.5 8-1.5M12 10v4.5l-3 6.5M12 14.5l3 6.5"/>',
+        'play'      => '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
         'external'  => '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
         'linkedin'  => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6V16"/>',
         'github'    => '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',

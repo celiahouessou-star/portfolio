@@ -257,6 +257,35 @@
         touchX = null;
     });
 
+    /* ---------- 12a. Visionneuse vidéo (boutons « Voir la démo ») ---------- */
+    const vb = $('.videobox');
+    if (vb) {
+        const vbVideo = $('.videobox__video', vb);
+        let vbFocus = null;
+        const closeVideo = () => {
+            vbVideo.pause();
+            vb.classList.remove('is-open');
+            document.body.classList.remove('is-locked');
+            setTimeout(() => { vb.hidden = true; vbVideo.removeAttribute('src'); vbVideo.load(); }, 350);
+            if (vbFocus) vbFocus.focus();
+        };
+        $$('a[data-video]').forEach((a) => a.addEventListener('click', (e) => {
+            e.preventDefault();
+            vbFocus = a;
+            vbVideo.poster = a.dataset.poster || '';
+            vbVideo.src = a.getAttribute('href');
+            $('.videobox__title', vb).textContent = a.dataset.title || '';
+            vb.hidden = false;
+            document.body.classList.add('is-locked');
+            requestAnimationFrame(() => vb.classList.add('is-open'));
+            vbVideo.play().catch(() => {});
+            $('.videobox__close', vb).focus();
+        }));
+        $('.videobox__close', vb).addEventListener('click', closeVideo);
+        vb.addEventListener('click', (e) => { if (e.target === vb) closeVideo(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !vb.hidden) closeVideo(); });
+    }
+
     /* ---------- 12b. Processus : étapes cliquables (preuves) ---------- */
     const proofBtns = $$('.timeline__btn');
     const closeProofs = () => {
